@@ -7,6 +7,11 @@ spring:
     enabled: true
     locations: classpath:db/migration,classpath:db/testdata
     url: jdbc:postgresql://algashop-postgres:5432/billing
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: http://algashop-authorization-server:8081
 
 algashop:
   integrations:
