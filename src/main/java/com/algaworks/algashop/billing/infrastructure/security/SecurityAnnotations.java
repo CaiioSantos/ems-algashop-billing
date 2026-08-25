@@ -25,5 +25,22 @@ public class SecurityAnnotations {
     @PreAuthorize("hasAuthority('SCOPE_invoices:write')")
     public @interface CanWriteInvoices {
     }
+    @Target({
+            java.lang.annotation.ElementType.METHOD,
+            java.lang.annotation.ElementType.TYPE
+    })
+    @Retention(RetentionPolicy.RUNTIME)
+    @PreAuthorize("hasAuthority('SCOPE_credit-cards:read')")
+    public @interface CanReadCreditCards {
+    }
+
+    @Target({
+            java.lang.annotation.ElementType.METHOD,
+            java.lang.annotation.ElementType.TYPE
+    })
+    @Retention(RetentionPolicy.RUNTIME)
+    @PreAuthorize("hasAuthority('SCOPE_credit-cards:write')")
+    public @interface CanWriteCreditCards {
+    }
 
 }
