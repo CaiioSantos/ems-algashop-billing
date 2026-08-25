@@ -2,6 +2,7 @@ package com.algaworks.algashop.billing.infrastructure.security;
 
 import org.springframework.security.access.prepost.PreAuthorize;
 
+import java.lang.annotation.ElementType;
 import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
 import java.lang.annotation.Target;
@@ -9,8 +10,8 @@ import java.lang.annotation.Target;
 public class SecurityAnnotations {
 
     @Target({
-            java.lang.annotation.ElementType.METHOD,
-            java.lang.annotation.ElementType.TYPE
+            ElementType.METHOD,
+            ElementType.TYPE
     })
     @Retention(RetentionPolicy.RUNTIME)
     @PreAuthorize("hasAuthority('SCOPE_invoices:read')")
@@ -18,16 +19,16 @@ public class SecurityAnnotations {
     }
 
     @Target({
-            java.lang.annotation.ElementType.METHOD,
-            java.lang.annotation.ElementType.TYPE
+            ElementType.METHOD,
+            ElementType.TYPE
     })
     @Retention(RetentionPolicy.RUNTIME)
     @PreAuthorize("hasAuthority('SCOPE_invoices:write')")
     public @interface CanWriteInvoices {
     }
     @Target({
-            java.lang.annotation.ElementType.METHOD,
-            java.lang.annotation.ElementType.TYPE
+            ElementType.METHOD,
+            ElementType.TYPE
     })
     @Retention(RetentionPolicy.RUNTIME)
     @PreAuthorize("hasAuthority('SCOPE_credit-cards:read')")
@@ -35,8 +36,8 @@ public class SecurityAnnotations {
     }
 
     @Target({
-            java.lang.annotation.ElementType.METHOD,
-            java.lang.annotation.ElementType.TYPE
+            ElementType.METHOD,
+            ElementType.TYPE
     })
     @Retention(RetentionPolicy.RUNTIME)
     @PreAuthorize("hasAuthority('SCOPE_credit-cards:write')")
