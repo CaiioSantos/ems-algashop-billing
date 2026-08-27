@@ -10,6 +10,8 @@ import com.github.tomakehurst.wiremock.extension.responsetemplating.ResponseTemp
 import com.github.tomakehurst.wiremock.extension.responsetemplating.TemplateEngine;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Import;
+import org.springframework.security.oauth2.jwt.JwtDecoder;
+import org.springframework.test.context.bean.override.mockito.MockitoBean;
 
 import java.time.Year;
 import java.util.Collections;
@@ -17,6 +19,9 @@ import java.util.UUID;
 
 @Import({FastpayCreditCardTokenizationAPIClientConfig.class, TestContainerPostgresSqlConfig.class})
 public abstract class AbstractFastpayIT {
+
+    @MockitoBean
+    private JwtDecoder jwtDecoder;
 
     @Autowired
     protected CreditCardProviderServiceFastpayImpl creditCardProvider;
@@ -32,7 +37,7 @@ public abstract class AbstractFastpayIT {
     public static void startWireMockServer() {
         wireMockServerFastPay = new WireMockServer(
                 WireMockConfiguration.options()
-                        .port(0)
+                        .port(8889)
                         .usingFilesUnderClasspath("src/test/resources/wiremock/fastpay")
                         .extensions(new ResponseTemplateTransformer(
                                 TemplateEngine.defaultTemplateEngine(),
