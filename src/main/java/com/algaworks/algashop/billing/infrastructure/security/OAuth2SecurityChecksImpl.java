@@ -1,6 +1,6 @@
 package com.algaworks.algashop.billing.infrastructure.security;
 
-import com.algaworks.algashop.billing.application.security.SecurityCheckApplicationService;
+import com.algaworks.algashop.billing.application.security.SecurityChecks;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.security.access.AccessDeniedException;
 import org.springframework.security.core.Authentication;
@@ -12,7 +12,7 @@ import java.util.UUID;
 
 @Slf4j
 @Service(value = "securityCheck")
-public class OAuth2SecurityCheckApplicationServiceImpl implements SecurityCheckApplicationService {
+public class OAuth2SecurityChecksImpl implements SecurityChecks {
     @Override
     public UUID getAuthenticatedUserId() {
         if (isMachineAuthenticated()) {
