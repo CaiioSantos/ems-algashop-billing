@@ -2,14 +2,18 @@ package com.algaworks.algashop.billing.infrastructure.persistence.invoice;
 
 import com.algaworks.algashop.billing.application.invoice.query.InvoiceOutput;
 import com.algaworks.algashop.billing.application.invoice.query.InvoiceQueryService;
+import com.algaworks.algashop.billing.application.security.SecurityChecks;
 import com.algaworks.algashop.billing.application.utility.Mapper;
+import com.algaworks.algashop.billing.domain.model.DomainEntityNotFoundException;
 import com.algaworks.algashop.billing.domain.model.invoice.Invoice;
+import com.algaworks.algashop.billing.domain.model.invoice.InvoiceNotFoundException;
 import com.algaworks.algashop.billing.domain.model.invoice.InvoiceRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.Optional;
+import java.util.UUID;
 
 @Service
 @Transactional(readOnly = true)
@@ -18,10 +22,17 @@ public class InvoiceQueryServiceImpl implements InvoiceQueryService {
 
     private final InvoiceRepository invoiceRepository;
     private final Mapper mapper;
-
     @Override
     public InvoiceOutput findByOrderId(String orderId) {
         Optional<Invoice> optionalInvoice = invoiceRepository.findByOrderId(orderId);
-        return mapper.convert(optionalInvoice.get(),InvoiceOutput.class);
+        Invoice invoice = optionalInvoice.orElseThrow(() -> new InvoiceNotFoundException());
+        return mapper.convert(invoice, InvoiceOutput.class);
+    }
+
+    @Override
+    public InvoiceOutput findByOrderIdAndCustomerId(String orderId, UUID customerId) {
+        Invoice invoice = invoiceRepository.findByOrderIdAndCustomerId(orderId, customerId)
+                .orElseThrow(() -> new InvoiceNotFoundException());
+        return mapper.convert(invoice, InvoiceOutput.class);
     }
 }

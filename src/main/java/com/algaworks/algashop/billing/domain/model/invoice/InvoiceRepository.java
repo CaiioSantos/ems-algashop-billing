@@ -10,4 +10,5 @@ public interface InvoiceRepository extends JpaRepository<Invoice, UUID> {
     boolean existsByOrderId(String orderId);
 
     Optional<Invoice> findByOrderId(String orderId);
+    Optional<Invoice> findByOrderIdAndCustomerId(String orderId, UUID customerId);
 }

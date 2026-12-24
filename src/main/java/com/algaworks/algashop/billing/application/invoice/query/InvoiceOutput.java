@@ -8,6 +8,7 @@ import lombok.NoArgsConstructor;
 
 import java.math.BigDecimal;
 import java.time.OffsetDateTime;
+import java.util.List;
 import java.util.UUID;
 
 @Data
@@ -23,6 +24,8 @@ public class InvoiceOutput {
     private OffsetDateTime expiresAt;
     private BigDecimal totalAmount;
     private InvoiceStatus status;
+    private String cancelReason;
     private PayerData payer;
     private PaymentSettingsOutput paymentSettings;
+    private List<LineItemOutput> items;
 }

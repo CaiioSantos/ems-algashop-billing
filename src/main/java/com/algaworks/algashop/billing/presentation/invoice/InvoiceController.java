@@ -14,7 +14,7 @@ import org.springframework.web.bind.annotation.*;
 import java.util.UUID;
 
 @RestController
-@RequestMapping("/api/v1/orders/{orderId}/invoices")
+@RequestMapping("/api/v1/orders/{orderId}/invoice")
 @RequiredArgsConstructor
 @Slf4j
 public class InvoiceController {
@@ -24,7 +24,7 @@ public class InvoiceController {
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    @SecurityAnnotations.CanWriteInvoices
+    @SecurityAnnotations.CanMachinesWriteInvoices
     public InvoiceOutput generate(@PathVariable String orderId, @Valid @RequestBody GenerateInvoiceInput input) {
         log.info("Generating invoice for order {}", orderId);
         input.setOrderId(orderId);

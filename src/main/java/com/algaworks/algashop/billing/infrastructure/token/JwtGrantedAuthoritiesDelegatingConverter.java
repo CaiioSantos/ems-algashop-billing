@@ -24,7 +24,7 @@ public class JwtGrantedAuthoritiesDelegatingConverter
         Set<GrantedAuthority> grantedAuthorities
                 = new HashSet<>(scopeAuthoritiesConverter.convert(jwt));
 
-        String role = jwt.getClaimAsString("role");
+        String role = jwt.getClaimAsString("roles");
         if (StringUtils.isNotBlank(role)) {
             grantedAuthorities.add(new SimpleGrantedAuthority("ROLE_" + role));
         }

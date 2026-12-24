@@ -31,4 +31,5 @@ public class GenerateInvoiceInput{
 
     @NotEmpty
     private List<LineItemInput> items;
+
 }

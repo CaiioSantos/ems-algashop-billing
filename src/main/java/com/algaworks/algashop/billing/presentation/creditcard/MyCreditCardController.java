@@ -4,6 +4,7 @@ import com.algaworks.algashop.billing.application.creditcard.management.CreditCa
 import com.algaworks.algashop.billing.application.creditcard.management.TokenizedCreditCardInput;
 import com.algaworks.algashop.billing.application.creditcard.query.CreditCardOutput;
 import com.algaworks.algashop.billing.application.creditcard.query.CreditCardQueryService;
+import com.algaworks.algashop.billing.application.security.SecurityChecks;
 import com.algaworks.algashop.billing.infrastructure.security.SecurityAnnotations;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
@@ -14,38 +15,42 @@ import java.util.List;
 import java.util.UUID;
 
 @RestController
-@RequestMapping("/api/v1/customers/{customerId}/credit-cards")
+@RequestMapping("/api/v1/customers/me/credit-cards")
 @RequiredArgsConstructor
-public class CreditCardController {
+public class MyCreditCardController {
 
     private final CreditCardManagementService creditCardManagementService;
     private final CreditCardQueryService creditCardQueryService;
+    private final SecurityChecks securityChecks;
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    @SecurityAnnotations.CanWriteCreditCards
-    public CreditCardOutput register(@PathVariable UUID customerId,
-                                     @RequestBody @Valid TokenizedCreditCardInput input) {
-        input.setCustomerId(customerId);
+    @SecurityAnnotations.CanWriteMyCreditCards
+    public CreditCardOutput register(@RequestBody @Valid TokenizedCreditCardInput input) {
+        input.setCustomerId(securityChecks.getAuthenticatedUserId());
         UUID creditCardId = creditCardManagementService.register(input);
-        return creditCardQueryService.findOne(customerId, creditCardId);
+        return creditCardQueryService.findOne(input.getCustomerId(), creditCardId);
     }
 
     @GetMapping
-    @SecurityAnnotations.CanReadCreditCards
-    public List<CreditCardOutput> findAllByCustomerId(@PathVariable UUID customerId) {
+    @SecurityAnnotations.CanReadMyCreditCards
+    public List<CreditCardOutput> findAllByCustomerId() {
+        UUID customerId = securityChecks.getAuthenticatedUserId();
         return creditCardQueryService.findByCustomer(customerId);
     }
 
     @GetMapping("/{creditCardId}")
-    @SecurityAnnotations.CanReadCreditCards
-    public CreditCardOutput findOne(@PathVariable UUID customerId, @PathVariable UUID creditCardId) {
+    @SecurityAnnotations.CanReadMyCreditCards
+    public CreditCardOutput findOne(@PathVariable UUID creditCardId) {
+        UUID customerId = securityChecks.getAuthenticatedUserId();
         return creditCardQueryService.findOne(customerId, creditCardId);
     }
 
     @DeleteMapping("/{creditCardId}")
-    @SecurityAnnotations.CanWriteCreditCards
-    public void deleteById(@PathVariable UUID customerId, @PathVariable UUID creditCardId) {
+    @SecurityAnnotations.CanWriteMyCreditCards
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    public void deleteById(@PathVariable UUID creditCardId) {
+        UUID customerId = securityChecks.getAuthenticatedUserId();
         creditCardManagementService.delete(customerId, creditCardId);
     }
 }

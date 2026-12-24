@@ -14,7 +14,7 @@ public class SecurityAnnotations {
             ElementType.TYPE
     })
     @Retention(RetentionPolicy.RUNTIME)
-    @PreAuthorize("hasAuthority('SCOPE_invoices:read')")
+    @PreAuthorize("hasAuthority('SCOPE_invoices:read')and not hasRole('CUSTOMER')")
     public @interface CanReadInvoices {
     }
 
@@ -23,16 +23,8 @@ public class SecurityAnnotations {
             ElementType.TYPE
     })
     @Retention(RetentionPolicy.RUNTIME)
-    @PreAuthorize("hasAuthority('SCOPE_invoices:write')")
-    public @interface CanWriteInvoices {
-    }
-    @Target({
-            ElementType.METHOD,
-            ElementType.TYPE
-    })
-    @Retention(RetentionPolicy.RUNTIME)
-    @PreAuthorize("hasAuthority('SCOPE_credit-cards:read')")
-    public @interface CanReadCreditCards {
+    @PreAuthorize("hasAuthority('SCOPE_credit-cards:read') and hasRole('CUSTOMER')")
+    public @interface CanReadMyCreditCards {
     }
 
     @Target({
@@ -40,8 +32,25 @@ public class SecurityAnnotations {
             ElementType.TYPE
     })
     @Retention(RetentionPolicy.RUNTIME)
-    @PreAuthorize("hasAuthority('SCOPE_credit-cards:write')")
-    public @interface CanWriteCreditCards {
+    @PreAuthorize("hasAuthority('SCOPE_credit-cards:write')and hasRole('CUSTOMER')")
+    public @interface CanWriteMyCreditCards {
     }
 
+    @Target({
+            ElementType.METHOD,
+            ElementType.TYPE
+    })
+    @Retention(RetentionPolicy.RUNTIME)
+    @PreAuthorize("hasAuthority('SCOPE_invoices:read') and hasRole('CUSTOMER')")
+    public @interface CanReadMyInvoices {
+    }
+
+    @Target({
+            ElementType.METHOD,
+            ElementType.TYPE
+    })
+    @Retention(RetentionPolicy.RUNTIME)
+    @PreAuthorize("hasAuthority('SCOPE_invoices:write') and @securityCheck.isMachineAuthenticated()")
+    public @interface CanMachinesWriteInvoices {
+    }
 }
