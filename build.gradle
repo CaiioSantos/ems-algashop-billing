@@ -36,6 +36,7 @@ repositories {
 
 ext {
     set('springCloudVersion', "2025.1.0")
+    set('springCloudAwsVersion', "4.0.0")
 }
 
 dependencyManagement {
@@ -58,6 +59,9 @@ dependencies {
     implementation 'org.modelmapper:modelmapper:3.2.6'
     implementation 'org.apache.commons:commons-lang3:3.18.0'
     implementation 'org.flywaydb:flyway-database-postgresql'
+    implementation platform("io.awspring.cloud:spring-cloud-aws-dependencies:${springCloudAwsVersion}")
+    implementation 'io.awspring.cloud:spring-cloud-aws-starter-secrets-manager'
+    implementation 'io.awspring.cloud:spring-cloud-aws-starter-parameter-store'
     implementation 'org.springframework.cloud:spring-cloud-starter-circuitbreaker-framework-retry'
     implementation 'org.springframework.boot:spring-boot-starter-actuator'
     implementation 'org.springframework.boot:spring-boot-starter-security-oauth2-resource-server'

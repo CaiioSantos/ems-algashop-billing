@@ -1,18 +1,30 @@
 server.port: 8082
 
 spring:
+  config:
+    import:
+      - aws-secretsmanager:/secret/algashop/billing/database?prefix=billing.secrets.datasource.
+      - aws-parameterstore:/config/algashop/billing?prefix=billing.params
+  cloud:
+    aws:
+      credentials:
+        access-key: test
+        secret-key: test
+      region:
+        static: us-east-1
+      endpoint: http://algashop-localstack:4566
   datasource:
-    url: jdbc:postgresql://localhost:5432/billing
-    username: postgres
-    password: postgres
+    url: ${billing.params.datasource.url}
+    username: ${billing.secrets.datasource.username}
+    password: ${billing.secrets.datasource.password}
   jpa:
     show-sql: true
   flyway:
     enabled: true
     locations: classpath:db/migration,classpath:db/testdata
-    user: postgres
-    password: postgres
-    url: jdbc:postgresql://localhost:5432/billing
+    user: ${billing.secrets.datasource.username}
+    password: ${billing.secrets.datasource.password}
+    url: ${billing.params.datasource.url}
   security:
     oauth2:
       resourceserver:
